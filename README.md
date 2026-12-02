@@ -1,50 +1,57 @@
-﻿# Sistema de Boletería — Arquitectura de Soluciones de Software
+# Sistema de Boletería — Arquitectura de Soluciones de Software
+
+MVP del sistema de boletería para eventos culturales de la Universidad de
+Caldas, construido con Arquitectura Hexagonal en Python 3.11 + FastAPI +
+Jinja2 + SQLite/SQLAlchemy.
 
 ## Requisitos
 - Python 3.11+
-- (Opcional) PostgreSQL si quieres usar otro motor; por defecto usa SQLite.
+- (Opcional) PostgreSQL si se desea cambiar el motor mediante DATABASE_URL;
+  por defecto usa SQLite.
 
-## Instalación desde cero
-python -m venv .venv
-.venv\Scripts\activate        # Windows
-pip install -r requirements.txt
-copy .env.example .env
-python -m scripts.cargar_datos_demo
-python -m uvicorn src.main:app --reload
+## Instalación y ejecución desde cero
 
-Abre http://127.0.0.1:8000.
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+    copy .env.example .env
+    python -m scripts.cargar_datos_demo
+    python -m uvicorn src.main:app --reload
 
-## Pantallas
-- / — cartelera (comprador)
-- /mis-boletas — boletas del comprador
-- /admin/ingresar — ingreso del organizador
-- /simulador — reloj controlable (solo RELOJ=controlable)
+Abrir en el navegador: http://127.0.0.1:8000
 
-## Pasarelas de prueba
-- PASARELA=rapida → tarjeta terminada en 0 rechaza, en 1 queda pendiente, otra aprueba.
-- PASARELA=diferida → siempre pendiente; se resuelve con POST /pagos/{ref}/confirmar.
+## Pantallas disponibles
+- / — Cartelera de eventos publicados (comprador)
+- /eventos/{id} — Detalle de evento y reserva de boletas (comprador)
+- /reservas/{id} — Estado de reserva y pago (comprador)
+- /mis-boletas — Consulta de boletas emitidas con código QR (comprador)
+- /admin/ingresar — Ingreso y gestión de eventos del organizador
+- /simulador — Reloj controlable y confirmación de pagos pendientes
+
+## Pasarelas de pago simuladas
+El último dígito del campo medio_pago determina el resultado:
+- Terminado en 0 -> RECHAZADO
+- Terminado en 1 -> PENDIENTE (se resuelve luego desde /simulador)
+- Cualquier otro dígito -> APROBADO
 
 ## Cambiar adaptadores por configuración (sin tocar código)
-Editar .env:
-PASARELA=rapida | diferida
-MENSAJERIA=consola | archivo
-RELOJ=sistema | controlable
-DATABASE_URL=sqlite:///boleteria.db  |  postgresql://...
+Editar el archivo .env y reiniciar el servidor:
+- PASARELA=pagofacil o paycol
+- MENSAJERIA=consola o archivo
+- RELOJ=sistema o controlable
+- DATABASE_URL=sqlite:///boleteria.db o postgresql://...
 
 ## Verificar la regla de dependencia
-python -m scripts.verificar_dependencias
 
-## Documentación
-- docs/vision.md, docs/drivers.md, docs/arquitectura.md
-- docs/adr/ADR-0001..0007
-- docs/vistas/ (4+1)
-- specs/ (una carpeta por caso de uso)
-- docs/equipo/roles.md, docs/equipo/normas.md
-- docs/USO_IA.md
+    python -m scripts.verificar_dependencias
 
 ## Datos de demostración
-python -m scripts.cargar_datos_demo crea:
-- 1 organizador (org@uni.edu).
-- 2 eventos con localidades.
-- 2 compradores (1 estudiante, 1 egresado, 1 público).
-- SIA simulado en datos/sia.json.
+El script python -m scripts.cargar_datos_demo carga:
+- Organizador: organizador@demo.co
+- 4 eventos publicados con localidades y 1 evento en borrador
+- Compradores de prueba:
+  - 1053000001 (estudiante@demo.co, descuento 50 % estudiante)
+  - 1053000002 (egresado@demo.co, descuento 30 % egresado)
+  - 1053000003 (ambos@demo.co, estudiante y egresado, aplica 50 %)
+  - 1053000004 (publico@demo.co, público general, 0 %)
+- Archivo SIA simulado en datos/sia_simulado.json

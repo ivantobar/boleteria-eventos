@@ -1,14 +1,18 @@
 # Acta de revisión — Iteración 2
 
-- Fecha: viernes de la iteración 2
-- Asistentes: Persona A, Persona B, docente
+- **Fecha:** 02/12/2026
+- **Asistentes:** Luis Miguel Arias (@NaikerWins), Ivan Alexander Tobar (@ivantobar)
 
-## Demostración
-- Flujo completo: crear → publicar → reservar → pagar → recibir boleta con QR.
-- Cancelar evento: reservas anuladas, pagos reembolsados, mensajes enviados.
-- Cambiar PASARELA y MENSAJERIA en .env sin tocar código.
+## Demostración realizada
+- Flujo completo desde la interfaz web: ingreso de organizador, creación y
+  publicación de evento, reserva con descuento SIA, pago y recepción de
+  boletas con código único y QR PNG.
+- Cancelación de evento publicado: anulación de reservas vigentes, reembolso
+  automático de boletas pagadas y envío de notificaciones.
+- Intercambio de PASARELA (pagofacil / paycol) y MENSAJERIA
+  (consola / archivo) desde .env sin modificar el núcleo.
 
 ## Resultado
-- Todos los CU del catálogo implementados o justificados.
-- Etiqueta v1.0 creada.
-- Deuda técnica documentada en arquitectura.
+- **Ítems completados:** los 14 casos de uso del catálogo implementados.
+- **Deuda técnica:** registrada en docs/arquitectura.md sección 9.
+- **Etiqueta generada:** v1.0.

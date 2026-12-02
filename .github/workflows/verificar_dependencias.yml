@@ -1,0 +1,19 @@
+name: Verificar Regla de Dependencia
+
+on:
+  push:
+    branches: [ main, "feat/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verificar-nucleo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Ejecutar verificar_dependencias
+        run: python -m scripts.verificar_dependencias
