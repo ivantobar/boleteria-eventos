@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h1>Reserva #{{ vista.reserva.id }} <span class="badge">{{ vista.reserva.estado.value }}</span></h1>
+  <p><strong>Evento:</strong> {{ vista.evento.nombre }} ({{ vista.localidad.nombre }})</p>
+  <p><strong>Cantidad:</strong> {{ vista.reserva.cantidad }} boleta(s)</p>
+  <p><strong>Descuento SIA aplicado:</strong> {{ vista.reserva.porcentaje_descuento }}% (${{ "{:,}".format(vista.reserva.monto_descuento) }})</p>
+  <p><strong>Total a pagar:</strong> ${{ "{:,}".format(vista.reserva.total) }}</p>
+  {% if vista.vigente %}
+    <p><strong>Tiempo restante:</strong> {{ vista.segundos_restantes }} segundos (expira {{ vista.reserva.expira_en.strftime('%H:%M:%S') }})</p>
+  {% endif %}
+</div>
+
+{% if vista.puede_pagar %}
+<div class="card">
+  <h2>Realizar pago</h2>
+  <p><small>Prueba: tarjeta terminada en 0 rechaza, en 1 queda pendiente, otro digito aprueba.</small></p>
+  <form method="post" action="/reservas/{{ vista.reserva.id }}/pagos">
+    <label>Numero de tarjeta / medio de pago
+      <input type="text" name="medio_pago" placeholder="Ej: 453200001234" required>
+    </label>
+    <button class="btn-ok" type="submit">Pagar ${{ "{:,}".format(vista.reserva.total) }}</button>
+  </form>
+</div>
+{% elif vista.pago_pendiente %}
+<div class="card">
+  <p>Tienes un pago <strong>PENDIENTE</strong> de confirmacion por la pasarela. Puedes resolverlo en <a href="/simulador">/simulador</a>.</p>
+</div>
+{% endif %}
+
+{% if vista.pagos %}
+<div class="card">
+  <h3>Historial de pagos</h3>
+  <table>
+    <thead><tr><th>Referencia</th><th>Monto</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for p in vista.pagos %}
+      <tr><td>{{ p.referencia_externa }}</td><td>${{ "{:,}".format(p.monto) }}</td><td>{{ p.estado.value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if vista.boletas %}
+<div class="card">
+  <h3>Tus boletas emitidas</h3>
+  {% for b in vista.boletas %}
+    <div style="display:inline-block; text-align:center; margin:0.5rem; padding:0.8rem; border:1px solid #cbd5e1; border-radius:8px;">
+      <img src="data:image/png;base64,{{ b.imagen_qr | b64 }}" alt="QR" width="140" height="140"><br>
+      <strong>{{ b.codigo }}</strong><br>
+      <span class="badge">{{ b.estado.value }}</span>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

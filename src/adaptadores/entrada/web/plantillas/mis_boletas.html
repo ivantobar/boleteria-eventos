@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h1>Consultar mis boletas</h1>
+  <form method="post" action="/mis-boletas">
+    <label>Documento<input type="text" name="documento" value="{{ documento }}" required></label>
+    <label>Correo<input type="email" name="correo" value="{{ correo }}" required></label>
+    <button type="submit">Buscar boletas</button>
+  </form>
+</div>
+
+{% if boletas is not none %}
+  <div class="card">
+    <h2>Resultados ({{ boletas|length }})</h2>
+    {% if not boletas %}<p>Aun no tienes boletas registradas.</p>{% endif %}
+    {% for vb in boletas %}
+      <div style="display:flex; gap:1rem; align-items:center; border-bottom:1px solid #e2e8f0; padding:0.8rem 0;">
+        <img src="data:image/png;base64,{{ vb.boleta.imagen_qr | b64 }}" alt="QR" width="110" height="110">
+        <div>
+          <strong>{{ vb.evento.nombre }}</strong> — {{ vb.localidad.nombre }}<br>
+          Codigo: <strong>{{ vb.boleta.codigo }}</strong> | Estado: <span class="badge">{{ vb.boleta.estado.value }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

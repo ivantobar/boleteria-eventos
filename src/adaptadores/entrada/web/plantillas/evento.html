@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h1>{{ vista.evento.nombre }}</h1>
+  <p><strong>Lugar:</strong> {{ vista.evento.lugar }} | <strong>Inicio:</strong> {{ vista.evento.inicio.strftime('%Y-%m-%d %H:%M') }}</p>
+  <table>
+    <thead><tr><th>Localidad</th><th>Precio</th><th>Cupo disponible</th></tr></thead>
+    <tbody>
+      {% for loc in vista.evento.localidades %}
+      <tr>
+        <td>{{ loc.nombre }}</td>
+        <td>${{ "{:,}".format(loc.precio) }}</td>
+        <td>{{ vista.cupos[loc.id] }} / {{ loc.aforo }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if vista.venta_abierta %}
+<div class="card">
+  <h2>Reservar boletas (maximo 4 por evento)</h2>
+  <form method="post" action="/eventos/{{ vista.evento.id }}/reservas">
+    <label>Localidad
+      <select name="localidad_id" required>
+        {% for loc in vista.evento.localidades %}
+          <option value="{{ loc.id }}">{{ loc.nombre }} - ${{ "{:,}".format(loc.precio) }} (Disp: {{ vista.cupos[loc.id] }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Cantidad (1 a 4)<input type="number" name="cantidad" min="1" max="4" value="1" required></label>
+    <label>Documento de identidad<input type="text" name="documento" placeholder="Ej: 1053000001" required></label>
+    <label>Correo electronico<input type="email" name="correo" placeholder="Ej: estudiante@demo.co" required></label>
+    <label>Celular<input type="text" name="celular" placeholder="Ej: 3001000001" required></label>
+    <button type="submit">Apartar por 10 minutos</button>
+  </form>
+</div>
+{% else %}
+<div class="card"><p>La venta para este evento esta cerrada.</p></div>
+{% endif %}
+{% endblock %}

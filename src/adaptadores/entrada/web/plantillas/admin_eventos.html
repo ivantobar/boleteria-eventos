@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h1>Mis Eventos (Organizador)</h1>
+  <table>
+    <thead><tr><th>Nombre</th><th>Fecha</th><th>Lugar</th><th>Estado</th><th>Accion</th></tr></thead>
+    <tbody>
+      {% for e in eventos %}
+      <tr>
+        <td>{{ e.nombre }}</td>
+        <td>{{ e.inicio.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ e.lugar }}</td>
+        <td><span class="badge">{{ e.estado.value }}</span></td>
+        <td><a class="btn" href="/admin/eventos/{{ e.id }}">Gestionar</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Crear nuevo evento (borrador)</h2>
+  <form method="post" action="/admin/eventos">
+    <label>Nombre del evento<input type="text" name="nombre" required></label>
+    <label>Fecha y hora de inicio<input type="datetime-local" name="inicio" required></label>
+    <label>Lugar<input type="text" name="lugar" required></label>
+    <button type="submit">Crear borrador</button>
+  </form>
+</div>
+{% endblock %}
