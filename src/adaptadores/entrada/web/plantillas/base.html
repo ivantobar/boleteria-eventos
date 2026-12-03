@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Boleteria Cultural</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 920px; margin: 0 auto; padding: 1rem; background: #f8fafc; color: #0f172a; }
+    nav { background: #1e293b; padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: flex; gap: 1.2rem; }
+    nav a { color: #f8fafc; text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; }
+    th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #e2e8f0; }
+    input, select { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 0.2rem; width: 100%; box-sizing: border-box; }
+    label { display: block; margin-top: 0.7rem; font-weight: 600; font-size: 0.9rem; }
+    button, .btn { display: inline-block; background: #2563eb; color: #fff; border: none; padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.95rem; margin-top: 0.8rem; }
+    .btn-danger { background: #dc2626; }
+    .btn-ok { background: #16a34a; }
+    .badge { padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: #e2e8f0; }
+    .error { background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; padding: 1rem; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Cartelera</a>
+    <a href="/mis-boletas">Mis Boletas</a>
+    <a href="/admin/ingresar">Organizador</a>
+    <a href="/simulador">Simulador</a>
+  </nav>
+  {% block contenido %}{% endblock %}
+</body>
+</html>

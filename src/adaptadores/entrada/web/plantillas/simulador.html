@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h1>Simulador de Reloj y Pasarela</h1>
+  <p><strong>Hora actual del sistema:</strong> {{ hora_actual.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+  {% if es_controlable %}
+    <form method="post" action="/simulador/reloj">
+      <label>Adelantar reloj (minutos)
+        <input type="number" name="minutos" value="11" min="1" required>
+      </label>
+      <button type="submit">Avanzar tiempo</button>
+    </form>
+  {% else %}
+    <p><small>El reloj esta en modo <code>RELOJ=sistema</code>. Cambia a <code>RELOJ=controlable</code> en <code>.env</code> para adelantar el tiempo.</small></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Pagos pendientes de confirmacion</h2>
+  {% if not pendientes %}
+    <p>No hay pagos pendientes en este momento.</p>
+  {% else %}
+    <table>
+      <thead><tr><th>Referencia</th><th>Reserva</th><th>Monto</th><th>Confirmar resultado</th></tr></thead>
+      <tbody>
+        {% for p in pendientes %}
+        <tr>
+          <td>{{ p.referencia_externa }}</td>
+          <td>#{{ p.reserva_id }}</td>
+          <td>${{ "{:,}".format(p.monto) }}</td>
+          <td>
+            <form method="post" action="/simulador/pagos/{{ p.referencia_externa }}/confirmar" style="display:inline;">
+              <input type="hidden" name="decision" value="APROBADO">
+              <button class="btn-ok" type="submit">Aprobar</button>
+            </form>
+            <form method="post" action="/simulador/pagos/{{ p.referencia_externa }}/confirmar" style="display:inline;">
+              <input type="hidden" name="decision" value="RECHAZADO">
+              <button class="btn-danger" type="submit">Rechazar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

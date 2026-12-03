@@ -1,13 +1,20 @@
 # Acta de retrospectiva — Iteración 2
 
+- **Fecha:** 02/12/2026
+- **Moderadores:** Luis Miguel Arias e Ivan Alexander Tobar
+
 ## Qué salió bien
-- La fábrica de adaptadores permitió la demostración de intercambiabilidad sin sorpresas.
-- La verificación automática de la regla de dependencia evitó regresiones.
+- La fábrica de adaptadores y el contenedor permitieron demostrar el cambio
+  de pasarela, mensajería y reloj por configuración sin errores.
+- El flujo de Pull Requests con Closes #N y verificación automática
+  mantuvo el tablero sincronizado.
 
-## Qué mejorar
-- Documentar los ADR a medida que se decide, no al final.
-- Ensayar la sustentación con cambios en vivo (15 min) antes del día.
+## Qué se puede mejorar
+- Redactar los ADRs y las vistas en paralelo al código desde el primer día.
+- Realizar ensayos cronometrados de 15 minutos antes de la sustentación.
 
-## Acciones
-1. Issue #M3: Ensayo semanal de sustentación a partir de la semana 0.
-2. Issue #M4: Plantilla de ADR en prompts/ para las próximas decisiones.
+## Acciones y verificación de mejoras anteriores
+- **Verificación Iteración 1:** se cumplieron #M1 (holgura en estimación de
+  adaptadores) y #M2 (validacion.md actualizado por caso de uso).
+- **Acción futura (#M3):** mantener plantillas SDD y checklists en futuros
+  proyectos.

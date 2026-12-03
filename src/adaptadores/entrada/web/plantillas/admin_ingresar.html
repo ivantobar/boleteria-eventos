@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h1>Ingreso de Organizador</h1>
+  <p><small>Demo disponible: <code>organizador@demo.co</code></small></p>
+  <form method="post" action="/admin/ingresar">
+    <label>Correo del organizador<input type="email" name="correo" value="organizador@demo.co" required></label>
+    <button type="submit">Ingresar al panel</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Cartelera de Eventos</h1>
+{% if not eventos %}
+  <div class="card"><p>No hay eventos publicados disponibles en este momento.</p></div>
+{% endif %}
+{% for v in eventos %}
+  <div class="card">
+    <h2>{{ v.evento.nombre }}</h2>
+    <p><strong>Lugar:</strong> {{ v.evento.lugar }} | <strong>Fecha:</strong> {{ v.evento.inicio.strftime('%Y-%m-%d %H:%M') }}</p>
+    <a class="btn" href="/eventos/{{ v.evento.id }}">Ver localidades y reservar</a>
+  </div>
+{% endfor %}
+{% endblock %}

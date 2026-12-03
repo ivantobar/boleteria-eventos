@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h1>{{ vista.evento.nombre }} <span class="badge">{{ vista.evento.estado.value }}</span></h1>
+  <p><strong>Lugar:</strong> {{ vista.evento.lugar }} | <strong>Inicio:</strong> {{ vista.evento.inicio.strftime('%Y-%m-%d %H:%M') }}</p>
+  <table>
+    <thead><tr><th>Localidad</th><th>Aforo</th><th>Cupo disp.</th><th>Precio</th></tr></thead>
+    <tbody>
+      {% for loc in vista.evento.localidades %}
+      <tr>
+        <td>{{ loc.nombre }}</td>
+        <td>{{ loc.aforo }}</td>
+        <td>{{ vista.cupos[loc.id] }}</td>
+        <td>${{ "{:,}".format(loc.precio) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if vista.evento.estado.value == "BORRADOR" %}
+    <form method="post" action="/admin/eventos/{{ vista.evento.id }}/publicar" style="display:inline;">
+      <button class="btn-ok" type="submit">Publicar evento</button>
+    </form>
+  {% elif vista.evento.estado.value == "PUBLICADO" %}
+    <form method="post" action="/admin/eventos/{{ vista.evento.id }}/cancelar" style="display:inline;">
+      <button class="btn-danger" type="submit">Cancelar evento y reembolsar</button>
+    </form>
+  {% endif %}
+</div>
+
+{% if vista.evento.estado.value == "BORRADOR" %}
+<div class="card">
+  <h2>Agregar localidad</h2>
+  <form method="post" action="/admin/eventos/{{ vista.evento.id }}/localidades">
+    <label>Nombre de localidad<input type="text" name="nombre" placeholder="Ej: VIP" required></label>
+    <label>Aforo<input type="number" name="aforo" min="1" required></label>
+    <label>Precio<input type="number" name="precio" min="1" required></label>
+    <button type="submit">Agregar localidad</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
