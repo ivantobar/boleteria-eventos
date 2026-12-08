@@ -7,3 +7,5 @@ registro/
 datos/
 estructura.txt
 contexto.txt
+
+*.code-workspace
